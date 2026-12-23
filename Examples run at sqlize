@@ -1,0 +1,24 @@
+https://sqlize.online/sql/mssql2025/d756c2b4bca0268e610afc940dae04b6/
+
+```sql
+-- 1. Create a table with the new VECTOR data type (3 dimensions for easy testing)
+CREATE TABLE Documents (
+    id INT PRIMARY KEY,
+    title VARCHAR(50),
+    embedding VECTOR(3)
+);
+
+-- 2. Insert sample vectors directly as JSON arrays
+INSERT INTO Documents (id, title, embedding) VALUES
+(1, 'Database Tuning', '[0.1, 0.8, 0.2]'),
+(2, 'Vector Indexing', '[0.2, 0.7, 0.3]'),
+(3, 'Baking Sourdough', '[0.9, 0.1, 0.1]');
+
+-- 3. Run an exact nearest-neighbor search using VECTOR_DISTANCE
+DECLARE @search_vec VECTOR(3) = '[0.15, 0.75, 0.25]'
+SELECT TOP 2 
+    title,
+    VECTOR_DISTANCE('cosine', embedding, @search_vec) AS distance
+FROM Documents
+ORDER BY distance ASC;
+```

@@ -33,4 +33,22 @@ Ans
 | Database Tuning | 5.1050782203674316E-3 |
 | Vector Indexing | 5.6831240653991699E-3 |
 
+CREATE TABLE Menu (
+    id INT PRIMARY KEY,
+    dish VARCHAR(50),
+    flavors VECTOR(3)
+);
+
+INSERT INTO Menu (id, dish, flavors) VALUES
+(1, 'Buffalo Wings',         '[9, 1, 0]'),
+(2, 'Four-Cheese Pizza',     '[0, 1, 10]'),
+(3, 'Chocolate Cake',        '[0, 10, 0]'),
+(4, 'Jalapeno Popper Pizza', '[8, 1, 9]');
+
+-- Search for a craving: Spicy = 8, Sweet = 0, Cheesy = 8
+SELECT 
+    dish,
+    VECTOR_DISTANCE('dot', flavors, CAST('[8,0,8]' AS VECTOR(3))) AS distance
+FROM Menu
+ORDER BY distance ASC;
 

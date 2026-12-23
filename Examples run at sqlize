@@ -22,3 +22,15 @@ SELECT TOP 2
 FROM Documents
 ORDER BY distance ASC;
 ```
+
+Ans
+
+✓ (2 queries)
+
+|-----------------|-----------------------|
+| title           | distance              |
+|-----------------|-----------------------|
+| Database Tuning | 5.1050782203674316E-3 |
+| Vector Indexing | 5.6831240653991699E-3 |
+
+
